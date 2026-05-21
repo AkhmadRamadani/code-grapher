@@ -1,0 +1,1559 @@
+{
+    "meta": {
+        "root": "/Users/akhmadramadani/Documents/Projects/grapher/code_grapher",
+        "total_files": 17,
+        "total_lines": 2038,
+        "total_classes": 16,
+        "total_functions": 27,
+        "total_routes": 0,
+        "languages": {
+            "rust": 17
+        },
+        "generated_at": "unix:1779369254"
+    },
+    "files": {
+        "src/graph.rs": {
+            "path": "src/graph.rs",
+            "rel_path": "src/graph.rs",
+            "lang": "rust",
+            "lines": 276,
+            "imports": [
+                {
+                    "uri": "indexmap::IndexMap",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "rayon::prelude::*",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "regex::Regex",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::collections::{HashMap",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::fs",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::path::{Path",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::sync::{Arc",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "walkdir::WalkDir",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::Lang",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::*",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::parsers::parse_source_file",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::routes::RoutePatterns",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::time::{SystemTime",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "normalize_path",
+                    "return_type": "S",
+                    "params": [
+                        "p: &str"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 17
+                },
+                {
+                    "name": "build_graph",
+                    "return_type": "C",
+                    "params": [
+                        "root: &Path",
+                        "excludes: &HashSet<String>",
+                        "lang_filter: &HashSet<Lang>"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 25
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/lang.rs": {
+            "path": "src/lang.rs",
+            "rel_path": "src/lang.rs",
+            "lang": "rust",
+            "lines": 79,
+            "imports": [
+                {
+                    "uri": "serde::{Deserialize",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::collections::HashSet",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [
+                {
+                    "name": "Lang",
+                    "kind": "enum",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [
+                        "derive",
+                        "serde"
+                    ],
+                    "start_line": 8,
+                    "end_line": 8
+                }
+            ],
+            "functions": [
+                {
+                    "name": "from_extension",
+                    "return_type": "O",
+                    "params": [
+                        "ext: &str"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 24
+                },
+                {
+                    "name": "as_str",
+                    "return_type": "&",
+                    "params": [
+                        "self"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 42
+                },
+                {
+                    "name": "parse_lang_filter",
+                    "return_type": "H",
+                    "params": [
+                        "raw: &str"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 60
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/main.rs": {
+            "path": "src/main.rs",
+            "rel_path": "src/main.rs",
+            "lang": "rust",
+            "lines": 115,
+            "imports": [
+                {
+                    "uri": "clap::Parser",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::collections::HashSet",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::fs",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::path::PathBuf",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::parse_lang_filter",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::graph::build_graph",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::summary::write_summary",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [
+                {
+                    "name": "Cli",
+                    "kind": "plain",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [],
+                    "start_line": 32,
+                    "end_line": 32
+                }
+            ],
+            "functions": [
+                {
+                    "name": "main",
+                    "return_type": null,
+                    "params": [],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 66
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": true
+        },
+        "src/models.rs": {
+            "path": "src/models.rs",
+            "rel_path": "src/models.rs",
+            "lang": "rust",
+            "lines": 154,
+            "imports": [
+                {
+                    "uri": "indexmap::IndexMap",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "serde::{Deserialize",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [
+                {
+                    "name": "CodeGraph",
+                    "kind": "plain",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [
+                        "derive"
+                    ],
+                    "start_line": 7,
+                    "end_line": 7
+                },
+                {
+                    "name": "Meta",
+                    "kind": "plain",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [
+                        "derive"
+                    ],
+                    "start_line": 24,
+                    "end_line": 24
+                },
+                {
+                    "name": "SourceFile",
+                    "kind": "plain",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [
+                        "derive"
+                    ],
+                    "start_line": 36,
+                    "end_line": 36
+                },
+                {
+                    "name": "Import",
+                    "kind": "plain",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [
+                        "derive"
+                    ],
+                    "start_line": 51,
+                    "end_line": 51
+                },
+                {
+                    "name": "ImportKind",
+                    "kind": "enum",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [
+                        "derive",
+                        "serde"
+                    ],
+                    "start_line": 60,
+                    "end_line": 60
+                },
+                {
+                    "name": "Class",
+                    "kind": "plain",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [
+                        "derive"
+                    ],
+                    "start_line": 68,
+                    "end_line": 68
+                },
+                {
+                    "name": "ClassKind",
+                    "kind": "enum",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [
+                        "derive",
+                        "serde"
+                    ],
+                    "start_line": 86,
+                    "end_line": 86
+                },
+                {
+                    "name": "Field",
+                    "kind": "plain",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [
+                        "derive"
+                    ],
+                    "start_line": 109,
+                    "end_line": 109
+                },
+                {
+                    "name": "Function",
+                    "kind": "plain",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [
+                        "derive"
+                    ],
+                    "start_line": 117,
+                    "end_line": 117
+                },
+                {
+                    "name": "Route",
+                    "kind": "plain",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [
+                        "derive"
+                    ],
+                    "start_line": 129,
+                    "end_line": 129
+                },
+                {
+                    "name": "RouteEdge",
+                    "kind": "plain",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [
+                        "derive"
+                    ],
+                    "start_line": 138,
+                    "end_line": 138
+                },
+                {
+                    "name": "SymbolEntry",
+                    "kind": "plain",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [
+                        "derive"
+                    ],
+                    "start_line": 149,
+                    "end_line": 149
+                }
+            ],
+            "functions": [],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/parsers/csharp.rs": {
+            "path": "src/parsers/csharp.rs",
+            "rel_path": "src/parsers/csharp.rs",
+            "lang": "rust",
+            "lines": 60,
+            "imports": [
+                {
+                    "uri": "regex::Regex",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::Lang",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::*",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "parse_csharp",
+                    "return_type": "O",
+                    "params": [
+                        "src: &str",
+                        "rel_path: &str",
+                        "total_lines: usize",
+                        "routes: Vec<Route>"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 8
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/parsers/dart.rs": {
+            "path": "src/parsers/dart.rs",
+            "rel_path": "src/parsers/dart.rs",
+            "lang": "rust",
+            "lines": 257,
+            "imports": [
+                {
+                    "uri": "regex::Regex",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::collections::HashSet",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::path::Path",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::Lang",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::*",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [
+                {
+                    "name": "DartRegex",
+                    "kind": "plain",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [],
+                    "start_line": 10,
+                    "end_line": 10
+                }
+            ],
+            "functions": [
+                {
+                    "name": "new",
+                    "return_type": "S",
+                    "params": [],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 24
+                },
+                {
+                    "name": "dart_class_kind",
+                    "return_type": "C",
+                    "params": [
+                        "name: &str",
+                        "superclass: &Option<String>",
+                        "code: &str"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 40
+                },
+                {
+                    "name": "parse_dart_hierarchy",
+                    "return_type": "",
+                    "params": [
+                        "rest: &str",
+                        "pat: &Regex"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 189
+                },
+                {
+                    "name": "count_braces_with_parens",
+                    "return_type": "",
+                    "params": [
+                        "line: &str",
+                        "mut paren_depth: i32"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 199
+                },
+                {
+                    "name": "extract_dart_widget_refs",
+                    "return_type": "V",
+                    "params": [
+                        "lines: &[&str]",
+                        "start: usize",
+                        "pat: &Regex"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 242
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/parsers/go.rs": {
+            "path": "src/parsers/go.rs",
+            "rel_path": "src/parsers/go.rs",
+            "lang": "rust",
+            "lines": 62,
+            "imports": [
+                {
+                    "uri": "regex::Regex",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::Lang",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::*",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "parse_go",
+                    "return_type": "O",
+                    "params": [
+                        "src: &str",
+                        "rel_path: &str",
+                        "total_lines: usize",
+                        "routes: Vec<Route>"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 8
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/parsers/java_kotlin.rs": {
+            "path": "src/parsers/java_kotlin.rs",
+            "rel_path": "src/parsers/java_kotlin.rs",
+            "lang": "rust",
+            "lines": 65,
+            "imports": [
+                {
+                    "uri": "regex::Regex",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::Lang",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::*",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "parse_java_kotlin",
+                    "return_type": "O",
+                    "params": [
+                        "src: &str",
+                        "rel_path: &str",
+                        "total_lines: usize",
+                        "routes: Vec<Route>",
+                        "lang: Lang"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 8
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/parsers/js_ts.rs": {
+            "path": "src/parsers/js_ts.rs",
+            "rel_path": "src/parsers/js_ts.rs",
+            "lang": "rust",
+            "lines": 77,
+            "imports": [
+                {
+                    "uri": "regex::Regex",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::Lang",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::*",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "parse_js_ts",
+                    "return_type": "O",
+                    "params": [
+                        "src: &str",
+                        "rel_path: &str",
+                        "total_lines: usize",
+                        "routes: Vec<Route>",
+                        "lang: Lang"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 8
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/parsers/mod.rs": {
+            "path": "src/parsers/mod.rs",
+            "rel_path": "src/parsers/mod.rs",
+            "lang": "rust",
+            "lines": 45,
+            "imports": [
+                {
+                    "uri": "std::fs",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::path::Path",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::sync::Arc",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::Lang",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::SourceFile",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::routes::{extract_routes",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/parsers/php.rs": {
+            "path": "src/parsers/php.rs",
+            "rel_path": "src/parsers/php.rs",
+            "lang": "rust",
+            "lines": 51,
+            "imports": [
+                {
+                    "uri": "regex::Regex",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::Lang",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::*",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "parse_php",
+                    "return_type": "O",
+                    "params": [
+                        "src: &str",
+                        "rel_path: &str",
+                        "total_lines: usize",
+                        "routes: Vec<Route>"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 8
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/parsers/python.rs": {
+            "path": "src/parsers/python.rs",
+            "rel_path": "src/parsers/python.rs",
+            "lang": "rust",
+            "lines": 81,
+            "imports": [
+                {
+                    "uri": "regex::Regex",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::Lang",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::*",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "parse_python",
+                    "return_type": "O",
+                    "params": [
+                        "src: &str",
+                        "rel_path: &str",
+                        "total_lines: usize",
+                        "routes: Vec<Route>"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 8
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/parsers/ruby.rs": {
+            "path": "src/parsers/ruby.rs",
+            "rel_path": "src/parsers/ruby.rs",
+            "lang": "rust",
+            "lines": 55,
+            "imports": [
+                {
+                    "uri": "regex::Regex",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::Lang",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::*",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "parse_ruby",
+                    "return_type": "O",
+                    "params": [
+                        "src: &str",
+                        "rel_path: &str",
+                        "total_lines: usize",
+                        "routes: Vec<Route>"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 8
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/parsers/rust_lang.rs": {
+            "path": "src/parsers/rust_lang.rs",
+            "rel_path": "src/parsers/rust_lang.rs",
+            "lang": "rust",
+            "lines": 70,
+            "imports": [
+                {
+                    "uri": "regex::Regex",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::Lang",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::*",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "parse_rust",
+                    "return_type": "O",
+                    "params": [
+                        "src: &str",
+                        "rel_path: &str",
+                        "total_lines: usize",
+                        "routes: Vec<Route>"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 8
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/parsers/swift.rs": {
+            "path": "src/parsers/swift.rs",
+            "rel_path": "src/parsers/swift.rs",
+            "lang": "rust",
+            "lines": 53,
+            "imports": [
+                {
+                    "uri": "regex::Regex",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::Lang",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::*",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "parse_swift",
+                    "return_type": "O",
+                    "params": [
+                        "src: &str",
+                        "rel_path: &str",
+                        "total_lines: usize",
+                        "routes: Vec<Route>"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 8
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/routes.rs": {
+            "path": "src/routes.rs",
+            "rel_path": "src/routes.rs",
+            "lang": "rust",
+            "lines": 469,
+            "imports": [
+                {
+                    "uri": "regex::Regex",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::lang::Lang",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::Route",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [
+                {
+                    "name": "RoutePatterns",
+                    "kind": "plain",
+                    "superclass": null,
+                    "mixins": [],
+                    "interfaces": [],
+                    "fields": [],
+                    "methods": [],
+                    "references": [],
+                    "is_abstract": false,
+                    "annotations": [],
+                    "start_line": 8,
+                    "end_line": 8
+                }
+            ],
+            "functions": [
+                {
+                    "name": "new",
+                    "return_type": "S",
+                    "params": [],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 48
+                },
+                {
+                    "name": "next_def_name",
+                    "return_type": "S",
+                    "params": [
+                        "lines: &[&str]",
+                        "from: usize"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 415
+                },
+                {
+                    "name": "extract_ts_fn_name",
+                    "return_type": "S",
+                    "params": [
+                        "line: &str"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 426
+                },
+                {
+                    "name": "next_java_fn_name",
+                    "return_type": "S",
+                    "params": [
+                        "lines: &[&str]",
+                        "from: usize"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 431
+                },
+                {
+                    "name": "next_rust_fn_name",
+                    "return_type": "S",
+                    "params": [
+                        "lines: &[&str]",
+                        "from: usize"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 445
+                },
+                {
+                    "name": "next_csharp_fn_name",
+                    "return_type": "S",
+                    "params": [
+                        "lines: &[&str]",
+                        "from: usize"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 457
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "src/summary.rs": {
+            "path": "src/summary.rs",
+            "rel_path": "src/summary.rs",
+            "lang": "rust",
+            "lines": 69,
+            "imports": [
+                {
+                    "uri": "std::fmt::Write",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::fs",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "std::path::Path",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                },
+                {
+                    "uri": "crate::models::CodeGraph",
+                    "kind": "unknown",
+                    "alias": null,
+                    "symbols": []
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "write_summary",
+                    "return_type": null,
+                    "params": [
+                        "graph: &CodeGraph",
+                        "out: &Path"
+                    ],
+                    "is_async": false,
+                    "is_static": true,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 9
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        }
+    },
+    "import_edges": [],
+    "reference_edges": [],
+    "inheritance_edges": [],
+    "route_edges": [],
+    "symbol_index": {
+        "normalize_path": {
+            "kind": "function",
+            "file": "src/graph.rs",
+            "line": 17,
+            "parent": null
+        },
+        "build_graph": {
+            "kind": "function",
+            "file": "src/graph.rs",
+            "line": 25,
+            "parent": null
+        },
+        "Lang": {
+            "kind": "Enum",
+            "file": "src/lang.rs",
+            "line": 8,
+            "parent": null
+        },
+        "from_extension": {
+            "kind": "function",
+            "file": "src/lang.rs",
+            "line": 24,
+            "parent": null
+        },
+        "as_str": {
+            "kind": "function",
+            "file": "src/lang.rs",
+            "line": 42,
+            "parent": null
+        },
+        "parse_lang_filter": {
+            "kind": "function",
+            "file": "src/lang.rs",
+            "line": 60,
+            "parent": null
+        },
+        "Cli": {
+            "kind": "Plain",
+            "file": "src/main.rs",
+            "line": 32,
+            "parent": null
+        },
+        "main": {
+            "kind": "function",
+            "file": "src/main.rs",
+            "line": 66,
+            "parent": null
+        },
+        "CodeGraph": {
+            "kind": "Plain",
+            "file": "src/models.rs",
+            "line": 7,
+            "parent": null
+        },
+        "Meta": {
+            "kind": "Plain",
+            "file": "src/models.rs",
+            "line": 24,
+            "parent": null
+        },
+        "SourceFile": {
+            "kind": "Plain",
+            "file": "src/models.rs",
+            "line": 36,
+            "parent": null
+        },
+        "Import": {
+            "kind": "Plain",
+            "file": "src/models.rs",
+            "line": 51,
+            "parent": null
+        },
+        "ImportKind": {
+            "kind": "Enum",
+            "file": "src/models.rs",
+            "line": 60,
+            "parent": null
+        },
+        "Class": {
+            "kind": "Plain",
+            "file": "src/models.rs",
+            "line": 68,
+            "parent": null
+        },
+        "ClassKind": {
+            "kind": "Enum",
+            "file": "src/models.rs",
+            "line": 86,
+            "parent": null
+        },
+        "Field": {
+            "kind": "Plain",
+            "file": "src/models.rs",
+            "line": 109,
+            "parent": null
+        },
+        "Function": {
+            "kind": "Plain",
+            "file": "src/models.rs",
+            "line": 117,
+            "parent": null
+        },
+        "Route": {
+            "kind": "Plain",
+            "file": "src/models.rs",
+            "line": 129,
+            "parent": null
+        },
+        "RouteEdge": {
+            "kind": "Plain",
+            "file": "src/models.rs",
+            "line": 138,
+            "parent": null
+        },
+        "SymbolEntry": {
+            "kind": "Plain",
+            "file": "src/models.rs",
+            "line": 149,
+            "parent": null
+        },
+        "parse_csharp": {
+            "kind": "function",
+            "file": "src/parsers/csharp.rs",
+            "line": 8,
+            "parent": null
+        },
+        "DartRegex": {
+            "kind": "Plain",
+            "file": "src/parsers/dart.rs",
+            "line": 10,
+            "parent": null
+        },
+        "new": {
+            "kind": "function",
+            "file": "src/routes.rs",
+            "line": 48,
+            "parent": null
+        },
+        "dart_class_kind": {
+            "kind": "function",
+            "file": "src/parsers/dart.rs",
+            "line": 40,
+            "parent": null
+        },
+        "parse_dart_hierarchy": {
+            "kind": "function",
+            "file": "src/parsers/dart.rs",
+            "line": 189,
+            "parent": null
+        },
+        "count_braces_with_parens": {
+            "kind": "function",
+            "file": "src/parsers/dart.rs",
+            "line": 199,
+            "parent": null
+        },
+        "extract_dart_widget_refs": {
+            "kind": "function",
+            "file": "src/parsers/dart.rs",
+            "line": 242,
+            "parent": null
+        },
+        "parse_go": {
+            "kind": "function",
+            "file": "src/parsers/go.rs",
+            "line": 8,
+            "parent": null
+        },
+        "parse_java_kotlin": {
+            "kind": "function",
+            "file": "src/parsers/java_kotlin.rs",
+            "line": 8,
+            "parent": null
+        },
+        "parse_js_ts": {
+            "kind": "function",
+            "file": "src/parsers/js_ts.rs",
+            "line": 8,
+            "parent": null
+        },
+        "parse_php": {
+            "kind": "function",
+            "file": "src/parsers/php.rs",
+            "line": 8,
+            "parent": null
+        },
+        "parse_python": {
+            "kind": "function",
+            "file": "src/parsers/python.rs",
+            "line": 8,
+            "parent": null
+        },
+        "parse_ruby": {
+            "kind": "function",
+            "file": "src/parsers/ruby.rs",
+            "line": 8,
+            "parent": null
+        },
+        "parse_rust": {
+            "kind": "function",
+            "file": "src/parsers/rust_lang.rs",
+            "line": 8,
+            "parent": null
+        },
+        "parse_swift": {
+            "kind": "function",
+            "file": "src/parsers/swift.rs",
+            "line": 8,
+            "parent": null
+        },
+        "RoutePatterns": {
+            "kind": "Plain",
+            "file": "src/routes.rs",
+            "line": 8,
+            "parent": null
+        },
+        "next_def_name": {
+            "kind": "function",
+            "file": "src/routes.rs",
+            "line": 415,
+            "parent": null
+        },
+        "extract_ts_fn_name": {
+            "kind": "function",
+            "file": "src/routes.rs",
+            "line": 426,
+            "parent": null
+        },
+        "next_java_fn_name": {
+            "kind": "function",
+            "file": "src/routes.rs",
+            "line": 431,
+            "parent": null
+        },
+        "next_rust_fn_name": {
+            "kind": "function",
+            "file": "src/routes.rs",
+            "line": 445,
+            "parent": null
+        },
+        "next_csharp_fn_name": {
+            "kind": "function",
+            "file": "src/routes.rs",
+            "line": 457,
+            "parent": null
+        },
+        "write_summary": {
+            "kind": "function",
+            "file": "src/summary.rs",
+            "line": 9,
+            "parent": null
+        }
+    }
+}

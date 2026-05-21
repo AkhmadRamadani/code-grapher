@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0d0d14;
+  --surface: #13131e;
+  --surface2: #1c1c2c;
+  --border: #2a2a40;
+  --border-hover: #44446a;
+  --accent: #6c63ff;
+  --accent-dim: rgba(108,99,255,0.15);
+  --text: #e2e2f0;
+  --text-muted: #5a5a7a;
+  --text-dim: #8888aa;
+  --c-file: #4db8ff;
+  --c-widget: #b47cff;
+  --c-class: #3dd68c;
+  --c-enum: #ffab40;
+  --c-abstract: #ff7eb3;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Mono', 'Fira Code', monospace;
+  overflow: hidden;
+  height: 100vh;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--border-hover); }
+
+select {
+  appearance: none;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 6px 28px 6px 10px;
+  font-size: 12px;
+  font-family: inherit;
+  cursor: pointer;
+  outline: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%235a5a7a'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  transition: border-color 0.15s;
+}
+select:hover { border-color: var(--border-hover); }
+select:focus { border-color: var(--accent); }
+select option { background: var(--surface2); }

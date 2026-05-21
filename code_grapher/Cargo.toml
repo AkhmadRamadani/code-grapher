@@ -1,0 +1,18 @@
+[package]
+name = "code-grapher"
+version = "1.0.0"
+edition = "2024"
+description = "Language-agnostic code graph builder with framework-aware route detection"
+
+[[bin]]
+name = "code-grapher"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+walkdir = "2"
+regex = "1"
+rayon = "1"
+indexmap = { version = "2", features = ["serde"] }
+clap = { version = "4", features = ["derive"] }

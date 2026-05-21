@@ -1,0 +1,781 @@
+{
+    "meta": {
+        "root": "/Users/akhmadramadani/Documents/Projects/grapher/ui",
+        "total_files": 12,
+        "total_lines": 1481,
+        "total_classes": 0,
+        "total_functions": 19,
+        "total_routes": 0,
+        "languages": {
+            "typescript": 10,
+            "javascript": 2
+        },
+        "generated_at": "unix:1779369374"
+    },
+    "files": {
+        "app/layout.tsx": {
+            "path": "app/layout.tsx",
+            "rel_path": "app/layout.tsx",
+            "lang": "typescript",
+            "lines": 20,
+            "imports": [
+                {
+                    "uri": "next",
+                    "kind": "external",
+                    "alias": null,
+                    "symbols": [
+                        "Metadata"
+                    ]
+                }
+            ],
+            "exports": [
+                "metadata",
+                "RootLayout"
+            ],
+            "classes": [],
+            "functions": [],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "app/page.tsx": {
+            "path": "app/page.tsx",
+            "rel_path": "app/page.tsx",
+            "lang": "typescript",
+            "lines": 132,
+            "imports": [
+                {
+                    "uri": "react",
+                    "kind": "external",
+                    "alias": null,
+                    "symbols": [
+                        "useState",
+                        "useMemo",
+                        "useCallback",
+                        "useRef",
+                        "useEffect"
+                    ]
+                },
+                {
+                    "uri": "next/dynamic",
+                    "kind": "external",
+                    "alias": null,
+                    "symbols": [
+                        "dynamic"
+                    ]
+                },
+                {
+                    "uri": "@/lib/types",
+                    "kind": "relative",
+                    "alias": null,
+                    "symbols": [
+                        "RawGraphData",
+                        "ViewMode",
+                        "GraphNode"
+                    ]
+                },
+                {
+                    "uri": "@/lib/processGraph",
+                    "kind": "relative",
+                    "alias": null,
+                    "symbols": [
+                        "getGraph",
+                        "getFolders",
+                        "getAvailableModes"
+                    ]
+                },
+                {
+                    "uri": "@/components/DropZone",
+                    "kind": "relative",
+                    "alias": null,
+                    "symbols": [
+                        "DropZone"
+                    ]
+                },
+                {
+                    "uri": "@/components/Sidebar",
+                    "kind": "relative",
+                    "alias": null,
+                    "symbols": [
+                        "Sidebar"
+                    ]
+                },
+                {
+                    "uri": "@/components/Tooltip",
+                    "kind": "relative",
+                    "alias": null,
+                    "symbols": [
+                        "Tooltip"
+                    ]
+                }
+            ],
+            "exports": [
+                "Page"
+            ],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "onKey",
+                    "return_type": null,
+                    "params": [
+                        "e: KeyboardEvent"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 60
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "components/DropZone.tsx": {
+            "path": "components/DropZone.tsx",
+            "rel_path": "components/DropZone.tsx",
+            "lang": "typescript",
+            "lines": 127,
+            "imports": [
+                {
+                    "uri": "react",
+                    "kind": "external",
+                    "alias": null,
+                    "symbols": [
+                        "useCallback",
+                        "useRef",
+                        "useState"
+                    ]
+                },
+                {
+                    "uri": "@/lib/types",
+                    "kind": "relative",
+                    "alias": null,
+                    "symbols": [
+                        "RawGraphData"
+                    ]
+                }
+            ],
+            "exports": [
+                "DropZone"
+            ],
+            "classes": [],
+            "functions": [],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "components/GraphCanvas.tsx": {
+            "path": "components/GraphCanvas.tsx",
+            "rel_path": "components/GraphCanvas.tsx",
+            "lang": "typescript",
+            "lines": 160,
+            "imports": [
+                {
+                    "uri": "react",
+                    "kind": "external",
+                    "alias": null,
+                    "symbols": [
+                        "useEffect",
+                        "useRef",
+                        "useCallback"
+                    ]
+                },
+                {
+                    "uri": "@/lib/types",
+                    "kind": "relative",
+                    "alias": null,
+                    "symbols": [
+                        "GraphNode",
+                        "GraphEdge"
+                    ]
+                }
+            ],
+            "exports": [
+                "GraphCanvas"
+            ],
+            "classes": [],
+            "functions": [],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "components/Sidebar.tsx": {
+            "path": "components/Sidebar.tsx",
+            "rel_path": "components/Sidebar.tsx",
+            "lang": "typescript",
+            "lines": 162,
+            "imports": [
+                {
+                    "uri": "@/lib/types",
+                    "kind": "relative",
+                    "alias": null,
+                    "symbols": [
+                        "GraphMeta",
+                        "ViewMode"
+                    ]
+                }
+            ],
+            "exports": [
+                "Sidebar"
+            ],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "stat",
+                    "return_type": null,
+                    "params": [
+                        "val: string | number | undefined",
+                        "label: string"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 29
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "components/Tooltip.tsx": {
+            "path": "components/Tooltip.tsx",
+            "rel_path": "components/Tooltip.tsx",
+            "lang": "typescript",
+            "lines": 150,
+            "imports": [
+                {
+                    "uri": "@/lib/types",
+                    "kind": "relative",
+                    "alias": null,
+                    "symbols": [
+                        "GraphNode"
+                    ]
+                }
+            ],
+            "exports": [
+                "Tooltip"
+            ],
+            "classes": [],
+            "functions": [],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "eslint.config.mjs": {
+            "path": "eslint.config.mjs",
+            "rel_path": "eslint.config.mjs",
+            "lang": "javascript",
+            "lines": 18,
+            "imports": [
+                {
+                    "uri": "eslint/config",
+                    "kind": "external",
+                    "alias": null,
+                    "symbols": [
+                        "defineConfig",
+                        "globalIgnores"
+                    ]
+                },
+                {
+                    "uri": "eslint-config-next/core-web-vitals",
+                    "kind": "external",
+                    "alias": null,
+                    "symbols": [
+                        "nextVitals"
+                    ]
+                },
+                {
+                    "uri": "eslint-config-next/typescript",
+                    "kind": "external",
+                    "alias": null,
+                    "symbols": [
+                        "nextTs"
+                    ]
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "lib/processGraph.ts": {
+            "path": "lib/processGraph.ts",
+            "rel_path": "lib/processGraph.ts",
+            "lang": "typescript",
+            "lines": 529,
+            "imports": [
+                {
+                    "uri": "./types",
+                    "kind": "relative",
+                    "alias": null,
+                    "symbols": [
+                        "RawGraphData",
+                        "GraphNode",
+                        "GraphEdge",
+                        "ViewMode"
+                    ]
+                }
+            ],
+            "exports": [
+                "folderOf",
+                "getFolders",
+                "getAvailableModes",
+                "buildFileGraph",
+                "buildWidgetGraph",
+                "buildClassGraph",
+                "buildRouteGraph",
+                "buildCallGraph",
+                "getGraph"
+            ],
+            "classes": [],
+            "functions": [
+                {
+                    "name": "folderOf",
+                    "return_type": null,
+                    "params": [
+                        "path: string"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 3
+                },
+                {
+                    "name": "getFolders",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 8
+                },
+                {
+                    "name": "getAvailableModes",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 22
+                },
+                {
+                    "name": "hasClassesInFiles",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 52
+                },
+                {
+                    "name": "hasRoutesInFiles",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 59
+                },
+                {
+                    "name": "hasCallableSymbols",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 66
+                },
+                {
+                    "name": "buildFileGraph",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData",
+                        "folderFilter?: string"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 76
+                },
+                {
+                    "name": "resolveImportToFile",
+                    "return_type": null,
+                    "params": [
+                        "uri: string",
+                        "fileSet: Set<string>"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 142
+                },
+                {
+                    "name": "resolveRelativeImport",
+                    "return_type": null,
+                    "params": [
+                        "uri: string",
+                        "fromFile: string",
+                        "fileSet: Set<string>"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 175
+                },
+                {
+                    "name": "buildWidgetGraph",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData",
+                        "folderFilter?: string"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 213
+                },
+                {
+                    "name": "buildClassGraph",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData",
+                        "folderFilter?: string"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 233
+                },
+                {
+                    "name": "buildClassGraphFromSymbolIndex",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData",
+                        "folderFilter?: string"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 251
+                },
+                {
+                    "name": "buildClassGraphLegacy",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData",
+                        "folderFilter?: string"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 298
+                },
+                {
+                    "name": "buildClassGraphFromFiles",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData",
+                        "folderFilter?: string"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 318
+                },
+                {
+                    "name": "buildRouteGraph",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData",
+                        "folderFilter?: string"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 378
+                },
+                {
+                    "name": "buildCallGraph",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData",
+                        "folderFilter?: string"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 451
+                },
+                {
+                    "name": "getGraph",
+                    "return_type": null,
+                    "params": [
+                        "data: RawGraphData",
+                        "mode: ViewMode",
+                        "folderFilter?: string"
+                    ],
+                    "is_async": false,
+                    "is_static": false,
+                    "is_override": false,
+                    "annotations": [],
+                    "start_line": 523
+                }
+            ],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "lib/types.ts": {
+            "path": "lib/types.ts",
+            "rel_path": "lib/types.ts",
+            "lang": "typescript",
+            "lines": 163,
+            "imports": [],
+            "exports": [],
+            "classes": [],
+            "functions": [],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "next-env.d.ts": {
+            "path": "next-env.d.ts",
+            "rel_path": "next-env.d.ts",
+            "lang": "typescript",
+            "lines": 6,
+            "imports": [],
+            "exports": [],
+            "classes": [],
+            "functions": [],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "next.config.ts": {
+            "path": "next.config.ts",
+            "rel_path": "next.config.ts",
+            "lang": "typescript",
+            "lines": 7,
+            "imports": [
+                {
+                    "uri": "next",
+                    "kind": "external",
+                    "alias": null,
+                    "symbols": [
+                        "NextConfig"
+                    ]
+                }
+            ],
+            "exports": [],
+            "classes": [],
+            "functions": [],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        },
+        "postcss.config.mjs": {
+            "path": "postcss.config.mjs",
+            "rel_path": "postcss.config.mjs",
+            "lang": "javascript",
+            "lines": 7,
+            "imports": [],
+            "exports": [],
+            "classes": [],
+            "functions": [],
+            "top_level_vars": [],
+            "routes": [],
+            "is_entry_point": false
+        }
+    },
+    "import_edges": [
+        [
+            "app/page.tsx",
+            "lib/types.ts"
+        ],
+        [
+            "app/page.tsx",
+            "lib/processGraph.ts"
+        ],
+        [
+            "app/page.tsx",
+            "components/DropZone.tsx"
+        ],
+        [
+            "app/page.tsx",
+            "components/Sidebar.tsx"
+        ],
+        [
+            "app/page.tsx",
+            "components/Tooltip.tsx"
+        ],
+        [
+            "components/DropZone.tsx",
+            "lib/types.ts"
+        ],
+        [
+            "components/GraphCanvas.tsx",
+            "lib/types.ts"
+        ],
+        [
+            "components/Sidebar.tsx",
+            "lib/types.ts"
+        ],
+        [
+            "components/Tooltip.tsx",
+            "lib/types.ts"
+        ],
+        [
+            "lib/processGraph.ts",
+            "lib/types.ts"
+        ]
+    ],
+    "reference_edges": [],
+    "inheritance_edges": [],
+    "route_edges": [],
+    "symbol_index": {
+        "onKey": {
+            "kind": "function",
+            "file": "app/page.tsx",
+            "line": 60,
+            "parent": null
+        },
+        "stat": {
+            "kind": "function",
+            "file": "components/Sidebar.tsx",
+            "line": 29,
+            "parent": null
+        },
+        "folderOf": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 3,
+            "parent": null
+        },
+        "getFolders": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 8,
+            "parent": null
+        },
+        "getAvailableModes": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 22,
+            "parent": null
+        },
+        "hasClassesInFiles": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 52,
+            "parent": null
+        },
+        "hasRoutesInFiles": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 59,
+            "parent": null
+        },
+        "hasCallableSymbols": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 66,
+            "parent": null
+        },
+        "buildFileGraph": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 76,
+            "parent": null
+        },
+        "resolveImportToFile": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 142,
+            "parent": null
+        },
+        "resolveRelativeImport": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 175,
+            "parent": null
+        },
+        "buildWidgetGraph": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 213,
+            "parent": null
+        },
+        "buildClassGraph": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 233,
+            "parent": null
+        },
+        "buildClassGraphFromSymbolIndex": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 251,
+            "parent": null
+        },
+        "buildClassGraphLegacy": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 298,
+            "parent": null
+        },
+        "buildClassGraphFromFiles": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 318,
+            "parent": null
+        },
+        "buildRouteGraph": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 378,
+            "parent": null
+        },
+        "buildCallGraph": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 451,
+            "parent": null
+        },
+        "getGraph": {
+            "kind": "function",
+            "file": "lib/processGraph.ts",
+            "line": 523,
+            "parent": null
+        }
+    }
+}
