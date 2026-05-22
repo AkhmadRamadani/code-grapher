@@ -11,6 +11,7 @@ mod routes;
 mod parsers;
 mod graph;
 mod summary;
+mod split;
 
 use clap::Parser;
 use std::collections::HashSet;
@@ -20,6 +21,7 @@ use std::path::PathBuf;
 use crate::lang::parse_lang_filter;
 use crate::graph::build_graph;
 use crate::summary::write_summary;
+use crate::split::write_split_output;
 
 // ─── CLI ─────────────────────────────────────────────────────────────────────
 
@@ -59,6 +61,10 @@ struct Cli {
     /// Leave empty to auto-detect all supported languages.
     #[arg(short, long, default_value = "")]
     lang: String,
+
+    /// Generate AI-friendly split output (lite JSON + per-folder chunks)
+    #[arg(long, default_value_t = false)]
+    split: bool,
 }
 
 // ─── MAIN ─────────────────────────────────────────────────────────────────────
@@ -109,6 +115,11 @@ fn main() {
         let summary_path = output_path.with_extension("md");
         write_summary(&graph, &summary_path);
         eprintln!("📄 Summary → {}", summary_path.display());
+    }
+
+    if cli.split {
+        let output_dir = output_path.parent().unwrap_or(std::path::Path::new("."));
+        write_split_output(&graph, output_dir);
     }
 
     println!("{}", serde_json::to_string_pretty(&graph.meta).unwrap());
